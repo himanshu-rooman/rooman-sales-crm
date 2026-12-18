@@ -204,15 +204,15 @@
   mount.addEventListener("input", (e) => { if (e.target.id === "note") { S.note = e.target.value; T.note = true; } });
 
   /* ---------- automatic demonstration: a small state machine ----------
-     IDLE → (5 s of inactivity) → AUTO_PLAYING → COMPLETED → (hold, reset, 5 s) → AUTO_PLAYING …
-     Any meaningful visitor action cancels the run at once (MANUAL), and after 5 s without another
+     IDLE → (2 s of inactivity) → AUTO_PLAYING → COMPLETED → (hold, reset, 2 s) → AUTO_PLAYING …
+     Any meaningful visitor action cancels the run at once (MANUAL), and after 2 s without another
      one (WAITING) the show resumes from the current state (RESUMING) instead of starting over.
      The script only fills what is still empty and never overwrites what the visitor chose.
      All timing goes through ONE timer handle (`tm`), and a run token makes a cancelled run unable
      to act again, so timers cannot pile up and actions cannot be duplicated. */
   const ST = { IDLE: "idle", AUTO: "auto", MANUAL: "manual", WAIT: "waiting", RESUME: "resuming", DONE: "completed" };
   const CANCEL = {};
-  const INACTIVITY = 5000;
+  const INACTIVITY = 2000;
   // Every automatic run picks its own random options (never the same combination twice in a row).
   const NOTES = [
     ["Asked for the course brochure", "Keen to start next month", "Wants fee details"],
@@ -336,7 +336,7 @@
   /* "Explore Workflow": scroll to the demo and focus its first lead. */
   window.focusDemo = function (keyboard) {
     mount.scrollIntoView({ block: "start" });
-    if (!keyboard) return;           // pointer users get the automatic demo after 5 s
+    if (!keyboard) return;           // pointer users get the automatic demo after 2 s
     const l = UI.$(".lead:not([disabled])", mount); if (l) l.focus({ preventScroll: true });
   };
 })();
