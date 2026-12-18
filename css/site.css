@@ -315,7 +315,7 @@ details[open] p{animation:fadeDown var(--t) var(--ease) both}
 
 /* ---------- footer ---------- */
 .footer{padding:0}
-.footer__panel{--pad:clamp(20px,3.2vw,72px);position:relative;overflow:hidden;container-type:inline-size;width:100%;max-width:none;margin:0;display:grid;gap:clamp(20px,4.5vw,64px);padding:clamp(32px,6vw,88px) var(--pad) clamp(22px,3.4vw,44px);border-radius:0;background:var(--ink);color:var(--cream)}
+.footer__panel{--pad:clamp(20px,3.2vw,72px);position:relative;overflow:hidden;container-type:inline-size;width:100%;max-width:none;margin:0;display:grid;gap:clamp(20px,4.5vw,64px);padding:clamp(32px,6vw,88px) var(--pad) clamp(22px,3.4vw,44px);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;background:var(--ink);color:var(--cream)}
 .footer__top{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
 .footer__brand{display:flex;align-items:center;gap:clamp(12px,1.4vw,18px)}
 .footer .logo img{height:clamp(40px,4vw,56px)}
