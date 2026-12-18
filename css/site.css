@@ -314,8 +314,8 @@ details[open] p{animation:fadeDown var(--t) var(--ease) both}
 @media (min-width:900px){.closing__panel{grid-template-columns:minmax(0,1fr) auto}}
 
 /* ---------- footer ---------- */
-.footer{padding:0 var(--gutter) clamp(12px,2vw,24px)}
-.footer__panel{--pad:clamp(20px,5.2vw,72px);position:relative;overflow:hidden;container-type:inline-size;max-width:var(--inner);margin:0 auto;display:grid;gap:clamp(20px,4.5vw,64px);padding:clamp(32px,6vw,88px) var(--pad) clamp(22px,3.4vw,44px);border-radius:clamp(28px,3.8vw,52px);background:var(--ink);color:var(--cream)}
+.footer{padding:0}
+.footer__panel{--pad:clamp(20px,3.2vw,72px);position:relative;overflow:hidden;container-type:inline-size;width:100%;max-width:none;margin:0;display:grid;gap:clamp(20px,4.5vw,64px);padding:clamp(32px,6vw,88px) var(--pad) clamp(22px,3.4vw,44px);border-radius:0;background:var(--ink);color:var(--cream)}
 .footer__top{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
 .footer__brand{display:flex;align-items:center;gap:clamp(12px,1.4vw,18px)}
 .footer .logo img{height:clamp(40px,4vw,56px)}
@@ -371,3 +371,32 @@ details[open] p{animation:fadeDown var(--t) var(--ease) both}
 @media (hover:none){.feat:hover,.role:hover,.lead:hover{transform:none}}
 @media (max-width:640px){.pane--main{min-height:33.5rem}}
 @media (max-width:360px){.pane--main{min-height:45.5rem}}
+
+/* Home dashboard card polish */
+.hero-card{border:1px solid rgba(26,28,30,.06);box-shadow:0 1px 0 #fff inset,0 36px 70px -38px var(--shadow-strong),0 8px 22px -14px rgba(26,28,30,.12)}
+.hero-card__bar{margin-bottom:clamp(14px,1.6vw,20px);padding-bottom:clamp(12px,1.4vw,16px)}
+.hero-card__title{gap:14px}
+.hero-card__title b{font-size:clamp(18px,1.6vw,21px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.hero-card__title span{font-size:clamp(13px,1.1vw,14px);margin-top:2px}
+.hero-card__dot{width:12px;height:12px;box-shadow:0 0 0 5px rgba(244,148,38,.18);animation:dotPulse 2.8s ease-in-out infinite}
+.hero-card__signal{position:relative;overflow:hidden;align-items:flex-start;gap:clamp(12px,1.4vw,16px);padding:clamp(14px,1.5vw,18px) clamp(14px,1.6vw,20px);background:linear-gradient(135deg,#F7DB7A,#F4CF62);border-radius:calc(var(--r-media) + 2px);box-shadow:0 10px 24px -16px rgba(244,148,38,.7)}
+.hero-card__signal::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 6s ease-in-out 1.6s infinite;pointer-events:none}
+.hero-card__signal>.pill--s{align-self:flex-start}
+.sig-ico{width:clamp(42px,4vw,48px);height:clamp(42px,4vw,48px);border-radius:15px;box-shadow:0 8px 16px -8px rgba(26,28,30,.6)}
+.hero-card .lead__title{margin-top:8px;font-size:clamp(17px,1.5vw,20px);font-weight:800;letter-spacing:-.01em}
+.hero-card .lead__sub{margin-top:2px;opacity:.82}
+.hero-card__h{margin:clamp(16px,1.8vw,22px) 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--ink)}
+.hero-card .list li{padding:clamp(11px,1.2vw,14px) clamp(14px,1.5vw,18px);margin-top:8px;border:1px solid transparent;border-radius:calc(var(--r-media) + 2px);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s}
+.hero-card .list li:hover{transform:translateY(-2px);background:#fff;border-color:var(--line);box-shadow:0 12px 22px -16px rgba(26,28,30,.35)}
+.hero-card .list .ti{gap:2px}
+.hero-card .list .ti b{font-size:clamp(15px,1.3vw,16.5px);font-weight:800}
+.hero-card .list .ti span{font-size:clamp(13px,1.1vw,14px)}
+.hero-card .pill{flex:none;white-space:nowrap;transition:transform .25s var(--ease),filter .25s}
+.hero-card .list li:hover .pill{transform:scale(1.05)}
+.hero-card .list li{animation:rise .6s var(--ease) both}
+.hero-card .list:nth-of-type(1) li:nth-child(1){animation-delay:.55s}
+.hero-card .list:nth-of-type(1) li:nth-child(2){animation-delay:.65s}
+.hero-card .list:nth-of-type(2) li{animation-delay:.75s}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes dotPulse{50%{box-shadow:0 0 0 8px rgba(244,148,38,.08)}}
+@media (max-width:640px){.hero-card{padding:14px}.hero-card__signal{flex-wrap:wrap}.hero-card .list li{gap:8px}}
