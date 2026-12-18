@@ -203,11 +203,16 @@
   });
   mount.addEventListener("input", (e) => { if (e.target.id === "note") { S.note = e.target.value; T.note = true; } });
 
-  /* ---------- automatic demonstration ----------
-     The page itself drives the demo: the script only changes the sample state and the view reacts,
-     the way a live CRM would. No cursor, no simulated clicks. One run token guards every wait, so a
-     cancelled run can never act again and two runs can never overlap; only one idle timer exists. */
+  /* ---------- automatic demonstration: a small state machine ----------
+     IDLE → (5 s of inactivity) → AUTO_PLAYING → COMPLETED → (hold, reset, 5 s) → AUTO_PLAYING …
+     Any meaningful visitor action cancels the run at once (MANUAL), and after 5 s without another
+     one (WAITING) the show resumes from the current state (RESUMING) instead of starting over.
+     The script only fills what is still empty and never overwrites what the visitor chose.
+     All timing goes through ONE timer handle (`tm`), and a run token makes a cancelled run unable
+     to act again, so timers cannot pile up and actions cannot be duplicated. */
+  const ST = { IDLE: "idle", AUTO: "auto", MANUAL: "manual", WAIT: "waiting", RESUME: "resuming", DONE: "completed" };
   const CANCEL = {};
+  const INACTIVITY = 5000;
   // Every automatic run picks its own random options (never the same combination twice in a row).
   const NOTES = [
     ["Asked for the course brochure", "Keen to start next month", "Wants fee details"],
@@ -225,24 +230,35 @@
     } while (key === last);
     last = key; return x;
   }
-  let runId = 0, running = false, idle = 0, interacted = false, inView = false, announced = false;
-  const wait = (ms, tok) => new Promise((res, rej) => setTimeout(() => (tok === runId ? res() : rej(CANCEL)), ms));
 
-  function setRunning(on) {
-    running = on;
-    demo.classList.toggle("is-auto", on);
-    $("#pane").setAttribute("aria-live", on ? "off" : "polite");
+  let mode = ST.IDLE, run = 0, tm = 0, pending = null, inView = false, announced = false;
+
+  const eligible = () => inView && !document.hidden && !UI.reduced();
+  function setMode(m) {
+    mode = m;
+    const auto = m === ST.AUTO || m === ST.RESUME;
+    demo.classList.toggle("is-auto", auto);
+    $("#pane").setAttribute("aria-live", auto ? "off" : "polite");
   }
-  function stop(byUser) {
-    runId++; clearTimeout(idle); idle = 0;
-    if (byUser) interacted = true;
-    if (running) setRunning(false);
+  /* The one place that cancels anything pending: the timer, the sleeping run and the run token. */
+  function cancelAll() {
+    run++; clearTimeout(tm); tm = 0;
+    if (pending) { const rej = pending; pending = null; rej(CANCEL); }
   }
-  const eligible = () => !interacted && !running && inView && !document.hidden && !UI.reduced() && !demo.contains(document.activeElement);
+  const sleep = (ms, tok) => new Promise((res, rej) => {
+    pending = rej;
+    tm = setTimeout(() => { pending = null; tok === run ? res() : rej(CANCEL); }, ms);
+  });
+  /* Wait for inactivity, then take over. Replaces any earlier wait, so there is only ever one. */
   function arm() {
-    clearTimeout(idle); idle = 0;
-    if (eligible()) idle = setTimeout(() => { idle = 0; if (eligible()) start(); }, 5000);
+    cancelAll();
+    const waiting = mode === ST.MANUAL || mode === ST.WAIT;
+    setMode(waiting ? ST.WAIT : ST.IDLE);
+    if (!eligible()) return;
+    tm = setTimeout(() => { tm = 0; if (eligible()) start(); }, INACTIVITY);
   }
+  /* A meaningful action by the visitor (never a programmatic update, mouse move or scroll). */
+  function activity() { cancelAll(); setMode(ST.MANUAL); arm(); }
 
   function setChip(name, i) {
     const inp = UI.$(`input[name="${name}"][value="${i}"]`, mount);
@@ -254,7 +270,7 @@
   }
 
   async function script(tok) {
-    const w = (ms) => wait(ms, tok);
+    const w = (ms) => sleep(ms, tok);
     if (!sc) sc = roll();
     if (!S.done && S.step === 1) {
       await w(900);
@@ -279,30 +295,40 @@
     }
   }
 
-  /* Loop: show the finished state, reset the sample data, pause, run again. */
   async function start() {
-    stop(false);
+    cancelAll();
+    // A finished workflow (shown by us or completed by hand) is reset; anything else resumes where it is.
+    const fromState = !S.done && (S.step > 1 || S.lead !== null);
     if (S.done) { S = fresh(); T = {}; sc = null; draw(true); }
-    const tok = ++runId;
-    setRunning(true);
+    const tok = run;
+    setMode(fromState ? ST.RESUME : ST.AUTO);
     try {
       for (;;) {
         await script(tok);
-        await wait(7000, tok);
-        S = fresh(); T = {}; sc = null; draw(true);
-        await wait(3000, tok);
+        setMode(ST.DONE);
+        await sleep(6000, tok);                       // keep the finished state visible
+        S = fresh(); T = {}; sc = null; draw(true);    // reset the sample data
+        setMode(ST.IDLE);
+        await sleep(INACTIVITY, tok);                  // wait before the next showing
+        setMode(ST.AUTO);
       }
     } catch (err) { if (err !== CANCEL) throw err; }
   }
 
-  const onUser = () => { if (running || idle || !interacted) stop(true); };
-  ["pointerdown", "touchstart", "keydown"].forEach((ev) => demo.addEventListener(ev, onUser, true));
+  /* Activity detection: deliberate actions only. */
+  const meaningful = (t) => t.closest && t.closest("button, input, label, a, .lead, .chip");
+  demo.addEventListener("pointerdown", (e) => { if (meaningful(e.target)) activity(); }, true);
+  demo.addEventListener("keydown", (e) => { if (meaningful(e.target) && e.key !== "Tab") activity(); }, true);
+  demo.addEventListener("change", activity, true);
+  demo.addEventListener("input", activity, true);
 
+  /* Pause when the demo is off screen or the tab is hidden; re-evaluate when it is back. */
+  const away = () => { cancelAll(); if (mode === ST.AUTO || mode === ST.RESUME || mode === ST.DONE) setMode(ST.MANUAL); };
   new IntersectionObserver((en) => {
     inView = en[0].isIntersecting;
-    if (inView) arm(); else { clearTimeout(idle); idle = 0; if (running) stop(false); }
+    if (inView) arm(); else away();
   }, { threshold: 0.4 }).observe(demo);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearTimeout(idle); idle = 0; if (running) stop(false); } else arm(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) away(); else arm(); });
 
   UI.motionNote(demo);
   draw(false);
