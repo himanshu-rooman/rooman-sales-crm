@@ -277,6 +277,18 @@ a{color:inherit}
 .role h3{color:var(--cream);font-size:clamp(19px,1.7vw,23px)}
 
 /* ---------- FAQ ---------- */
+.faqs{position:relative;overflow:clip}
+.faq__head{--u:clamp(28px,4.2vw,54px);position:relative;width:fit-content;max-width:100%}
+.faq__head h2{position:relative;z-index:1;line-height:1.3}
+.faq__head h2 span{display:block}
+.qmarks{position:absolute;inset:0;z-index:0;pointer-events:none}
+.qmarks i{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));font-style:normal;font-weight:500;font-size:calc(var(--u)*var(--s));line-height:1;color:#E6E7E8;animation:qfloat var(--d) var(--ease-io) infinite alternate}
+.qmarks i::before{content:"?"}
+.qmarks i:nth-child(1){--x:-1.05;--y:-.3;--s:1.9;--d:7s}
+.qmarks i:nth-child(2){--x:6.2;--y:1.75;--s:1.55;--d:8s}
+.qmarks i:nth-child(3){--x:1.5;--y:4.8;--s:1.55;--d:6.5s}
+@keyframes qfloat{from{translate:0 -6px}to{translate:0 8px}}
+@media (max-width:899px){.faq__head{padding:clamp(8px,2vw,16px) 0 calc(var(--u)*2.6)}.qmarks i:nth-child(1){--x:-.5}}
 .faq{display:grid;gap:28px;align-items:start}
 .faq__list{display:grid;gap:12px}
 .faq__list li{border-radius:var(--r-card);border:1px solid var(--line);background:#fff;transition:background-color .3s,border-color .3s,box-shadow var(--t)}
