@@ -9,61 +9,54 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" href="assets/logos/Rooman_Shield_Icon_192px.png">
 <link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/enhance.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
-  <div class="wrap bar">
-    <a class="logo logo--swap" href="#top" aria-label="Rooman, back to top"><img class="logo__light" src="assets/logos/Rooman_Logo_Colour_2096px.png" width="138" height="36" alt="Rooman"><img class="logo__dark" src="assets/logos/Rooman_Logo_Light_on_Dark_1048px.png" width="138" height="36" alt="" aria-hidden="true"><img class="logo__shield" src="assets/logos/Rooman_Shield_Icon_192px.png" width="40" height="40" alt="" aria-hidden="true"></a>
+  <div class="bar" id="bar">
+    <a class="logo" href="#top" aria-label="Rooman, back to top">
+      <img class="logo__light" src="assets/logos/Rooman_Logo_Colour_2096px.png" width="138" height="36" alt="Rooman">
+      <img class="logo__dark" src="assets/logos/Rooman_Logo_Light_on_Dark_1048px.png" width="138" height="36" alt="" aria-hidden="true">
+      <img class="logo__shield" src="assets/logos/Rooman_Shield_Icon_192px.png" width="40" height="40" alt="" aria-hidden="true">
+    </a>
     <nav class="nav" aria-label="Main">
-      <a href="#product-tour">Product Tour</a>
+      <a href="#workflow">Workflow</a>
       <a href="#features">Features</a>
-      <a href="#sales-cockpit" data-open-tour="3">Sales Cockpit</a>
       <a href="#who">Who it’s for</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="hdr-actions">
-      <a class="btn btn--line btn--sm" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
-      <a class="btn btn--primary btn--sm" data-cta="primary" href="#workflow">Try the CRM Tour</a>
-    </div>
-    <button type="button" class="btn btn--line btn--sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
+    <a class="btn btn--primary btn--sm bar__cta" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <div class="wrap">
-      <a href="#product-tour">Product Tour</a>
-      <a href="#features">Features</a>
-      <a href="#sales-cockpit" data-open-tour="3">Sales Cockpit</a>
-      <a href="#who">Who it’s for</a>
-      <a href="#faq">FAQ</a>
-      <a data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
-      <a class="btn btn--primary" data-cta="primary" href="#workflow">Try the CRM Tour</a>
-    </div>
+    <a href="#workflow">Workflow</a>
+    <a href="#features">Features</a>
+    <a href="#who">Who it’s for</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn--primary" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero -->
+  <!-- A. Hero -->
   <section class="hero" id="top" aria-labelledby="hero-h">
-    <div class="wrap hero__grid">
+    <div class="hero__panel">
       <div class="hero__copy">
         <h1 id="hero-h">Know who to <span class="hl">follow up</span> with</h1>
         <p class="lead-copy">See which leads are showing interest, what happened on the last call and which follow-up is due next.</p>
         <div class="cta-row">
-          <a class="btn btn--primary" data-cta="primary" href="#workflow">Try the CRM Tour</a>
-          <a class="btn btn--ghost" data-cta="secondary" href="#workflow" hidden>Try the CRM Tour</a>
-          <a class="btn btn--ghost" data-crm data-hero-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn--primary" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn--ghost" data-explore href="#workflow">Explore Workflow</a>
         </div>
       </div>
-      <div class="hero__art">
       <aside class="hero-card" aria-label="Illustrative Home dashboard">
         <div class="hero-card__bar"><span class="badge">Illustrative demo</span><span class="enq-chip"><i aria-hidden="true"></i>Sample enquiry</span></div>
         <div class="hero-card__signal">
           <span class="sig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-          <div><span class="pill pill--y">Buying signal</span>
+          <div><span class="pill pill--ink">Buying signal</span>
             <p class="lead__title">Form submitted</p>
             <p class="lead__sub">Sample enquiry · Course enquiry form</p></div>
           <span class="pill pill--s">New</span>
@@ -77,260 +70,114 @@
         <ul class="list">
           <li><span class="ti"><b>Follow-up call</b><span>Sample enquiry · Sales rep</span></span><span class="pill pill--g">Scheduled</span></li>
         </ul>
-        <a class="hero-card__link" href="#workflow">See how a follow-up works</a>
       </aside>
-      <div class="hero__tiles" aria-label="Illustrative figures, sample data">
-        <div class="tile tile--score">
-          <span class="tile__label"><i class="dot" aria-hidden="true"></i>Follow-ups due today</span>
-          <b class="tile__fig"><span data-count="31">31</span></b>
-          <span class="pill pill--g">3 overdue cleared</span>
-        </div>
-        <div class="tile tile--bars">
-          <span class="tile__label">Contacted leads, last 6 weeks</span>
-          <span class="bars" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:68%"></i><i style="--h:76%"></i><i style="--h:100%"></i></span>
-        </div>
-        <p class="hero__sample">Sample data</p>
-      </div>
-      </div>
     </div>
   </section>
 
-  <!-- Interactive follow-up workflow -->
+  <!-- B. Interactive workflow -->
   <section class="section workflow" id="workflow" aria-labelledby="wf-h">
     <div class="wrap">
       <div class="section__head reveal">
         <h2 id="wf-h">From buying signal to scheduled follow-up</h2>
-        <p>Open the lead, log a call and add a follow-up. Then see where that enquiry sits for your manager.</p>
+        <p>Select a lead, log an interaction and schedule the next step. It takes about 30 seconds.</p>
       </div>
-      <div id="hero-demo-mount"></div>
+      <div class="stage reveal" id="demo-mount"></div>
     </div>
   </section>
 
-  <!-- Product tour -->
-  <section class="section tour" id="product-tour" aria-labelledby="tour-h">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <h2 id="tour-h">Four questions every sales team asks</h2>
-        <p>Pick a question, then try the preview. Everything runs on sample data in this page.</p>
-      </div>
-      <div class="tour__stage" data-nav-dark>
-      <div class="tour__tabs" role="tablist" aria-label="Product tour questions" id="tour-tabs">
-        <button class="tab" role="tab" id="tab-1" aria-controls="panel-1"><small>Question 1</small>Who needs attention?</button>
-        <button class="tab" role="tab" id="tab-2" aria-controls="panel-2"><small>Question 2</small>What do we know about this opportunity?</button>
-        <button class="tab" role="tab" id="tab-3" aria-controls="panel-3"><small>Question 3</small>What happens next?</button>
-        <button class="tab" role="tab" id="tab-4" aria-controls="panel-4"><small>Question 4</small>Where are enquiries stalling?</button>
-        <span class="tab-indicator" aria-hidden="true"></span>
-      </div>
-
-      <div id="tour-items">
-        <div class="tour__item" data-q="0">
-          <button class="tour__acc-btn" id="acc-1" aria-controls="panel-1"><span><small>Question 1</small>Who needs attention?</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="tour__panel" id="panel-1">
-            <div class="panel-head">
-              <h3 class="panel-title" tabindex="-1">Who needs attention?</h3>
-              <div><p>The Home dashboard puts recent buying signals and prioritised leads first, so a rep knows whom to contact next.</p><p class="also">Also includes: Ask CRM entry point, notifications, Guru weekly coaching, individual and team summaries, suggested next steps and call practice.</p></div>
-            </div>
-            <div class="preview" id="pv-1"></div>
-          </div>
-        </div>
-        <div class="tour__item" data-q="1">
-          <button class="tour__acc-btn" id="acc-2" aria-controls="panel-2"><span><small>Question 2</small>What do we know about this opportunity?</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="tour__panel" id="panel-2">
-            <div class="panel-head">
-              <h3 class="panel-title" tabindex="-1">What do we know about this opportunity?</h3>
-              <div><p>Leads, contacts, accounts and deals show source, status, owner and risk before the call starts.</p><p class="also">Also includes: lead creation and import, qualification, nurturing and junk views, field filters, deal stages, health, risks, lost deals and forecast.</p></div>
-            </div>
-            <div class="preview" id="pv-2"></div>
-          </div>
-        </div>
-        <div class="tour__item" data-q="2">
-          <button class="tour__acc-btn" id="acc-3" aria-controls="panel-3"><span><small>Question 3</small>What happens next?</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="tour__panel" id="panel-3">
-            <div class="panel-head">
-              <h3 class="panel-title" tabindex="-1">What happens next?</h3>
-              <div><p>Tasks, meetings and calls share one calendar. Choose a day to see what is planned and what has already happened.</p><p class="also">Also includes: tasks with owners and priorities, meetings with host and venue, inbound, outbound and missed calls, call outcomes and Recordings.</p></div>
-            </div>
-            <div class="preview" id="pv-3"></div>
-          </div>
-        </div>
-        <div class="tour__item" data-q="3" id="sales-cockpit">
-          <button class="tour__acc-btn" id="acc-4" aria-controls="panel-4"><span><small>Question 4</small>Where are enquiries stalling?</span><span class="pm" aria-hidden="true">+</span></button>
-          <div class="tour__panel" id="panel-4">
-            <div class="panel-head">
-              <h3 class="panel-title" tabindex="-1">Where are enquiries stalling?</h3>
-              <div><p>Sales Cockpit shows managers the funnel from enquiry to enrolment, and which leads are still waiting for a first contact.</p><p class="also">Also includes: date ranges, revenue tracking, response-target alerts, uncontacted and hot leads, the daily digest, and reports you can create, filter and search.</p></div>
-            </div>
-            <div id="pv-4"></div>
-          </div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
+  <!-- C. Features -->
   <section class="section features" id="features" aria-labelledby="feat-h">
     <div class="wrap">
       <div class="section__head reveal">
         <h2 id="feat-h">One workspace for the whole follow-up</h2>
-        <p>The same four groups you saw in the tour, in one list.</p>
       </div>
-      <div class="feat-grid" id="feat-grid">
-        <article class="feat reveal feat--y">
+      <div class="feat-grid">
+        <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-          <span class="pill tag">Attention</span>
-          <h3>Spot interest</h3>
-          <ul>
-            <li>Home dashboard and prioritised leads</li>
-            <li>Email opens, link clicks and form submissions</li>
-            <li>Guru weekly coaching and call practice</li>
-            <li>Ask CRM and notifications</li>
-          </ul>
+          <h3>Lead Management</h3>
+          <p>Identify and prioritise enquiries.</p>
         </article>
-        <article class="feat reveal feat--g">
+        <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-          <span class="pill tag">Records</span>
-          <h3>Know the opportunity</h3>
-          <ul>
-            <li>Leads, contacts, accounts and deals</li>
-            <li>Source, status, priority and ownership</li>
-            <li>Filters, sorting and advanced search</li>
-            <li>Global search across leads, contacts and accounts</li>
-          </ul>
+          <h3>Contact &amp; Deal Management</h3>
+          <p>Understand opportunities and ownership.</p>
         </article>
-        <article class="feat reveal feat--s">
+        <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-          <span class="pill tag">Follow-up</span>
-          <h3>Plan what is next</h3>
-          <ul>
-            <li>Tasks with owners, due dates and progress</li>
-            <li>Meetings with host, venue and times</li>
-            <li>Inbound, outbound and missed call logs</li>
-            <li>Recordings and a shared calendar</li>
-          </ul>
+          <h3>Tasks &amp; <span class="nw">Follow-ups</span></h3>
+          <p>Manage calls, meetings and next actions.</p>
         </article>
-        <article class="feat feat--ink reveal">
+        <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
-          <span class="pill tag">Reporting</span>
-          <h3>See where it stalls</h3>
-          <ul>
-            <li>Sales Cockpit funnel and breakdowns</li>
-            <li>Speed to first contact and response alerts</li>
-            <li>Uncontacted and hot leads, daily digest</li>
-            <li>Reports you can create, search and filter</li>
-          </ul>
+          <h3>Sales Analytics</h3>
+          <p>Monitor performance and sales progress.</p>
         </article>
       </div>
     </div>
   </section>
 
-
-  <!-- How it works (ink panel) -->
-  <section class="panel panel--ink how" id="how" aria-labelledby="how-h">
+  <!-- D. Who it's for -->
+  <section class="panel who" id="who" aria-labelledby="who-h">
     <div class="panel__inner" data-nav-dark>
-      <div class="how__head">
-        <div class="reveal">
-          <h2 id="how-h" class="title--on-ink" data-words>Three steps a rep repeats every day</h2>
-        </div>
-        <p class="reveal how__intro">The same loop you tried in the demo, in the order a rep works through it.</p>
+      <div class="section__head section__head--ink reveal">
+        <h2 id="who-h">Who it’s for</h2>
       </div>
-      <ol class="flow">
-        <li class="flow__step reveal" style="--i:0"><span class="flow__num">01</span><h3>Spot interest</h3><p>Buying signals and prioritised leads show who to contact next.</p></li>
-        <li class="flow__step reveal" style="--i:1"><span class="flow__num">02</span><h3>Log the call</h3><p>The outcome sits against the lead, with source, status and owner in view.</p></li>
-        <li class="flow__step reveal" style="--i:2"><span class="flow__num">03</span><h3>Plan the next step</h3><p>A task or meeting lands on the shared calendar, so the next step is never lost.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Results (sample data) -->
-  <section class="section proofsec" id="results" aria-labelledby="res-h">
-    <div class="wrap">
-      <div class="proof reveal">
-        <div class="proof__copy">
-          <h2 id="res-h" data-words>What a manager checks first</h2>
-          <p>These figures are illustrative. Your own numbers appear in Sales Cockpit once your team is using the CRM.</p>
-        </div>
-        <dl class="stats">
-          <div><dt><span data-count="148">148</span></dt><dd>Enquiries this week</dd></div>
-          <div><dt><span data-count="92" data-suffix="%">92%</span></dt><dd>Hot leads contacted within an hour</dd></div>
-          <div><dt><span data-count="14" data-suffix=" min">14 min</span></dt><dd>Median time to first contact</dd></div>
-          <div><dt><span data-count="31">31</span></dt><dd>Follow-ups due today</dd></div>
-        </dl>
+      <div class="roles">
+        <article class="role reveal">
+          <span class="role__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <h3>Sales Representative</h3>
+          <p>Starts the day with prioritised leads and sees which follow-up is due next.</p>
+        </article>
+        <article class="role reveal">
+          <span class="role__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a7 7 0 0 1 14 0M16 14.5a5 5 0 0 1 6 5"/></svg></span>
+          <h3>Team Lead</h3>
+          <p>Sees what the team has done and where coaching can help.</p>
+        </article>
+        <article class="role reveal">
+          <span class="role__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V10M12 16V5M18 16v-4"/></svg></span>
+          <h3>Sales Manager</h3>
+          <p>Tracks funnel progress and which leads are still waiting for a first contact.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Who it's for -->
-  <section class="section who" id="who" aria-labelledby="who-h">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <h2 id="who-h">One CRM, three kinds of day</h2>
-        <p>Each role opens the same workspace and starts from what matters to them.</p>
-      </div>
-      <div class="photos">
-        <figure class="photo reveal"><img src="assets/img/team-at-screens-DkgyNNWW.webp" width="1000" height="563" loading="lazy" alt="A woman with a tablet reviewing work on screens beside a colleague"></figure>
-        <figure class="photo reveal" style="--i:1"><img src="assets/img/product-crm-voice-agent-ggRuXaW3.webp" width="1000" height="563" loading="lazy" alt="Three colleagues studying charts and live data on large screens"></figure>
-      </div>
-      <dl class="roles">
-        <div class="role reveal"><dt>Sales rep</dt><dd class="role__apps"><span class="tagp tagp--navy">Home</span><span class="tagp tagp--green">Tasks</span><span class="tagp tagp--red">Calls</span></dd><dd class="role__gets">Starts on the Home dashboard with prioritised leads, tasks and call logs.</dd></div>
-        <div class="role reveal"><dt>Team lead</dt><dd class="role__apps"><span class="tagp tagp--navy">Guru</span><span class="tagp tagp--green">Summaries</span></dd><dd class="role__gets">Uses Guru weekly coaching, call practice and team summaries.</dd></div>
-        <div class="role reveal"><dt>Sales manager</dt><dd class="role__apps"><span class="tagp tagp--navy">Cockpit</span><span class="tagp tagp--red">Reports</span></dd><dd class="role__gets">Reads the Sales Cockpit funnel, response alerts and the daily digest.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- FAQ -->
+  <!-- E. FAQ -->
   <section class="section faqs" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
       <div class="faq__head reveal">
-        <span class="faq__mark faq__mark--1" aria-hidden="true">?</span>
-        <span class="faq__mark faq__mark--2" aria-hidden="true">?</span>
         <h2 id="faq-h">Questions people ask</h2>
-        <p>Short answers about this page and the CRM tour. Everything here runs on sample data.</p>
       </div>
       <ul class="faq__list">
-        <li class="reveal"><details><summary>What does the CRM tour show?<span class="faq__sign" aria-hidden="true"></span></summary><p>It walks through a sample enquiry from buying signal to a scheduled follow-up, then shows where that enquiry sits for a manager.</p></details></li>
-        <li class="reveal"><details><summary>Is the data on this page real?<span class="faq__sign" aria-hidden="true"></span></summary><p>No. Every name, number and enquiry on this page is sample data, used only to show how the CRM works.</p></details></li>
-        <li class="reveal"><details><summary>How do I open the CRM itself?<span class="faq__sign" aria-hidden="true"></span></summary><p>Use Open CRM at the top of the page. It opens the CRM in a new tab.</p></details></li>
-        <li class="reveal"><details><summary>What does a manager see in Sales Cockpit?<span class="faq__sign" aria-hidden="true"></span></summary><p>The funnel from enquiry to enrolment, and which leads are still waiting for a first contact.</p></details></li>
-        <li class="reveal"><details><summary>What is Guru?<span class="faq__sign" aria-hidden="true"></span></summary><p>Guru is the weekly coaching and call practice area inside the CRM.</p></details></li>
+        <li class="reveal"><details><summary>What does Rooman Sales CRM do?<span class="faq__sign" aria-hidden="true"></span></summary><p>It shows which leads are showing interest, what happened on the last call and which follow-up is due next.</p></details></li>
+        <li class="reveal"><details><summary>Can I try the CRM?<span class="faq__sign" aria-hidden="true"></span></summary><p>Yes. Try a sample follow-up in the workflow above, or select Open CRM to go to the CRM itself.</p></details></li>
+        <li class="reveal"><details><summary>How do I access the CRM?<span class="faq__sign" aria-hidden="true"></span></summary><p>Select Open CRM at the top of the page. It opens the CRM in a new tab.</p></details></li>
       </ul>
     </div>
   </section>
 
-  <!-- Closing -->
+  <!-- F. Closing CTA -->
   <section class="closing" id="closing" aria-labelledby="close-h">
     <div class="wrap">
       <div class="closing__panel reveal">
-        <h2 id="close-h">See your team’s next step</h2>
-        <p>Try the follow-up workflow, then see what your manager sees in Sales Cockpit.</p>
-        <div class="cta-row">
-          <a class="btn btn--primary" data-cta="primary" href="#workflow">Try the CRM Tour</a>
-          <a class="btn btn--line" data-cta="secondary" href="#workflow" hidden>Try the CRM Tour</a>
-        </div>
+        <h2 id="close-h">Ready to take control of your sales follow-ups?</h2>
+        <a class="btn btn--ink" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer dark">
-  <div class="wrap" data-nav-dark>
+<footer class="footer">
+  <div class="footer__panel" data-nav-dark>
     <div class="footer__top">
       <a class="logo" href="#top" aria-label="Rooman, back to top"><img src="assets/logos/Rooman_Logo_Light_on_Dark_1048px.png" width="215" height="56" alt="Rooman"></a>
-      <nav class="footer__nav" aria-label="Footer" id="footer-nav">
-        <a href="#product-tour">Product Tour</a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#workflow">Workflow</a>
         <a href="#features">Features</a>
-        <a href="#sales-cockpit" data-open-tour="3">Sales Cockpit</a>
         <a href="#who">Who it’s for</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
-    <address class="footer__contact">
-      <span class="footer__h">Contact</span>
-      <a href="mailto:hello@rooman.com">hello@rooman.com</a>
-      <a href="tel:08069451000">080 6945 1000</a>
-      <span>#30, 12th Main, 1st Stage, Rajajinagar, Bengaluru 560 010, Karnataka, India</span>
-    </address>
     <div class="footer__bot">
       <span>Rooman Technologies Limited</span>
       <span class="tag">Innovate · Integrate · Empower</span>
@@ -340,12 +187,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/calendar.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/tour.js"></script>
-<script src="js/cockpit.js"></script>
-<script src="js/main.js"></script>
-<script src="js/motion.js"></script>
-<script src="js/enhance.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
