@@ -28,7 +28,7 @@
       <a href="#who">Who it’s for</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--primary btn--sm bar__cta" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="btn btn--primary btn--sm bar__cta" data-crm href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr-only"> (opens in a new tab)</span></a>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -36,7 +36,7 @@
     <a href="#features">Features</a>
     <a href="#who">Who it’s for</a>
     <a href="#faq">FAQ</a>
-    <a class="btn btn--primary" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="btn btn--primary" data-crm href="https://crm.rooman.net/" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
   </div>
 </header>
 
@@ -48,12 +48,14 @@
         <h1 id="hero-h">Know who to <span class="hl">follow up</span> with</h1>
         <p class="lead-copy">See which leads are showing interest, what happened on the last call and which follow-up is due next.</p>
         <div class="cta-row">
-          <a class="btn btn--primary" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn--primary" data-crm href="https://crm.rooman.net/" target="_blank" rel="noopener">Login<span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn--ghost" data-explore href="#workflow">Explore Workflow</a>
         </div>
       </div>
       <aside class="hero-card" aria-label="Illustrative Home dashboard">
-        <div class="hero-card__bar"><span class="badge">Illustrative demo</span><span class="enq-chip"><i aria-hidden="true"></i>Sample enquiry</span></div>
+        <div class="hero-card__bar">
+          <div class="hero-card__title"><span class="hero-card__dot" aria-hidden="true"></span><div><b>Home</b><span>Follow-ups at a glance</span></div></div>
+        </div>
         <div class="hero-card__signal">
           <span class="sig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
           <div><span class="pill pill--ink">Buying signal</span>
@@ -90,26 +92,47 @@
     <div class="wrap">
       <div class="section__head reveal">
         <h2 id="feat-h">One workspace for the whole follow-up</h2>
+        <p>From the first enquiry to the closed deal, everything your sales team works on lives in one place.</p>
       </div>
       <div class="feat-grid">
         <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
           <h3>Lead Management</h3>
-          <p>Identify and prioritise enquiries.</p>
+          <p>Capture enquiries and see which ones to prioritise.</p>
         </article>
         <article class="feat reveal">
-          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-          <h3>Contact &amp; Deal Management</h3>
-          <p>Understand opportunities and ownership.</p>
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <h3>Contact Management</h3>
+          <p>Keep every contact’s details and history in one place.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></span>
+          <h3>Account Management</h3>
+          <p>Track the organisations you work with and who owns them.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <h3>Deal Tracking</h3>
+          <p>Follow each opportunity and its owner through to close.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="6" rx="1.5"/></svg></span>
+          <h3>Sales Pipeline</h3>
+          <p>See where every deal sits across the stages.</p>
         </article>
         <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
-          <h3>Tasks &amp; <span class="nw">Follow-ups</span></h3>
-          <p>Manage calls, meetings and next actions.</p>
+          <h3>Follow-up Scheduling</h3>
+          <p>Plan calls, meetings and the next action for every lead.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Interaction History</h3>
+          <p>Review what happened on every call, email and meeting.</p>
         </article>
         <article class="feat reveal">
           <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
-          <h3>Sales Analytics</h3>
+          <h3>Analytics &amp; Forecasting</h3>
           <p>Monitor performance and sales progress.</p>
         </article>
       </div>
@@ -146,12 +169,17 @@
   <section class="section faqs" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq">
       <div class="faq__head reveal">
-        <h2 id="faq-h">Questions people ask</h2>
+        <h2 id="faq-h">Questions people ask?</h2>
       </div>
       <ul class="faq__list">
         <li class="reveal"><details><summary>What does Rooman Sales CRM do?<span class="faq__sign" aria-hidden="true"></span></summary><p>It shows which leads are showing interest, what happened on the last call and which follow-up is due next.</p></details></li>
         <li class="reveal"><details><summary>Can I try the CRM?<span class="faq__sign" aria-hidden="true"></span></summary><p>Yes. Try a sample follow-up in the workflow above, or select Open CRM to go to the CRM itself.</p></details></li>
-        <li class="reveal"><details><summary>How do I access the CRM?<span class="faq__sign" aria-hidden="true"></span></summary><p>Select Open CRM at the top of the page. It opens the CRM in a new tab.</p></details></li>
+        <li class="reveal"><details><summary>How do I access the CRM?<span class="faq__sign" aria-hidden="true"></span></summary><p>Select Login at the top of the page. It opens the CRM in a new tab.</p></details></li>
+        <li class="reveal"><details><summary>Who is the CRM for?<span class="faq__sign" aria-hidden="true"></span></summary><p>Sales representatives, team leads and sales managers. Each sees the follow-ups that matter to their role.</p></details></li>
+        <li class="reveal"><details><summary>How does it help me decide who to follow up with?<span class="faq__sign" aria-hidden="true"></span></summary><p>It keeps each lead's status, last interaction and next follow-up in one place, so you can see who needs attention first.</p></details></li>
+        <li class="reveal"><details><summary>Can I log calls and schedule follow-ups?<span class="faq__sign" aria-hidden="true"></span></summary><p>Yes. You can record the outcome of a call or other interaction and set the date and time of the next step.</p></details></li>
+        <li class="reveal"><details><summary>Is the data in the workflow demo real?<span class="faq__sign" aria-hidden="true"></span></summary><p>No. The demo uses clearly labelled sample data. Nothing you do there is saved or sent to the CRM.</p></details></li>
+        <li class="reveal"><details><summary>Do I need an account?<span class="faq__sign" aria-hidden="true"></span></summary><p>Yes. Select Login to sign in to the CRM with your account.</p></details></li>
       </ul>
     </div>
   </section>
@@ -161,7 +189,7 @@
     <div class="wrap">
       <div class="closing__panel reveal">
         <h2 id="close-h">Ready to take control of your sales follow-ups?</h2>
-        <a class="btn btn--ink" data-crm href="https://root.rooman.net/shell" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn--ink" data-crm href="https://crm.rooman.net/" target="_blank" rel="noopener">Open CRM<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
@@ -170,18 +198,21 @@
 <footer class="footer">
   <div class="footer__panel" data-nav-dark>
     <div class="footer__top">
-      <a class="logo" href="#top" aria-label="Rooman, back to top"><img src="assets/logos/Rooman_Logo_Light_on_Dark_1048px.png" width="215" height="56" alt="Rooman"></a>
-      <nav class="footer__nav" aria-label="Footer">
-        <a href="#workflow">Workflow</a>
-        <a href="#features">Features</a>
-        <a href="#who">Who it’s for</a>
-        <a href="#faq">FAQ</a>
+      <div class="footer__brand">
+        <a class="logo" href="#top" aria-label="Rooman, back to top"><img src="assets/logos/Rooman_Logo_Light_on_Dark_1048px.png" width="215" height="56" alt="Rooman"></a>
+        <span class="footer__crm" aria-hidden="true">CRM</span>
+      </div>
+      <nav class="footer__nav" aria-label="Rooman sites">
+        <ul>
+        <li><a href="https://rooman.com" target="_blank" rel="noopener">Rooman<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://rooman.com/build/aicxo" target="_blank" rel="noopener">AICXO<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://rooman-ai-cso.pages.dev" target="_blank" rel="noopener">AI CSO<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://voice.rooman.com" target="_blank" rel="noopener">Voice<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
       </nav>
     </div>
-    <div class="footer__bot">
-      <span>Rooman Technologies Limited</span>
-      <span class="tag">Innovate · Integrate · Empower</span>
-    </div>
+    <div class="footer__mark" aria-hidden="true">ROOMAN</div>
+    <p class="footer__copy">© 2026 Rooman Technologies Limited · Bengaluru, India</p>
   </div>
 </footer>
 

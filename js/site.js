@@ -22,7 +22,7 @@
   document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".site-header")) closeMenu(false); });
 
   /* Explore Workflow */
-  $$("[data-explore]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); closeMenu(false); window.focusDemo && window.focusDemo(); history.replaceState(null, "", "#workflow"); }));
+  $$("[data-explore]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); closeMenu(false); window.focusDemo && window.focusDemo(e.detail === 0); history.replaceState(null, "", "#workflow"); }));
 
   /* Navigation: glass at the top, solid once the page moves (sentinel, no scroll handler) */
   if (hasIO) {

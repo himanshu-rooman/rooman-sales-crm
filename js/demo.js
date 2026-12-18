@@ -28,16 +28,13 @@
     return n === 1 ? "Tomorrow · " + lbl : lbl;
   });
 
-  const fresh = () => ({ step: 1, done: false, lead: null, typeI: 0, outcome: null, actionI: 0, date: 0, time: TIMES[0], logged: false });
+  const fresh = () => ({ step: 1, done: false, lead: null, typeI: 0, outcome: null, actionI: 0, date: 0, time: TIMES[0], logged: false, note: "" });
   let S = fresh();
+  let T = {};            // fields the visitor has set by hand; autoplay never overrides these
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   mount.innerHTML = `
   <div class="demo" id="demo" role="group" aria-label="Interactive demo: select a lead, log an interaction, schedule a follow-up">
-    <div class="demo__bar">
-      <span class="badge">Illustrative demo</span>
-      <span class="demo__sample">Sample data</span>
-    </div>
     <ol class="stepper" id="stepper">${STEPS.map((s, i) =>
       `<li><button type="button" data-i="${i + 1}"><span class="stepper__n">${i + 1}</span><span class="stepper__l">${s}</span></button></li>`).join("")}</ol>
     <div class="demo__body">
@@ -63,14 +60,24 @@
       `<label class="chip"><input type="radio" name="${name}" value="${i}"${v === cur || i === cur ? " checked" : ""}><span>${esc(fmt ? fmt(v, i) : v)}</span></label>`).join("") + "</div>";
   }
 
+  /* Built once, then patched in place so selection and status changes can transition without redrawing. */
   function leadsList() {
-    $("#leads").innerHTML = LEADS.map((l) => {
-      const [st, tone] = leadStatus(l);
-      const on = S.lead === l.id;
-      return `<li><button type="button" class="lead${on ? " is-on" : ""}" data-id="${l.id}" aria-pressed="${on}"${S.step > 1 ? " disabled" : ""}>
+    const ul = $("#leads");
+    if (ul.children.length !== LEADS.length) {
+      ul.innerHTML = LEADS.map((l) => `<li><button type="button" class="lead" data-id="${l.id}">
         <span class="av av--${l.id}" aria-hidden="true">${l.init}</span>
-        <span class="lead__t"><b>${l.name}</b><span>${l.source}</span></span>${pill(st, tone)}</button></li>`;
-    }).join("");
+        <span class="lead__t"><b>${l.name}</b><span>${l.source}</span></span><span class="slot"></span></button></li>`).join("");
+    }
+    LEADS.forEach((l) => {
+      const b = UI.$(`.lead[data-id="${l.id}"]`, ul), on = S.lead === l.id;
+      b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); b.disabled = S.step > 1;
+      const [st, tone] = leadStatus(l), slot = UI.$(".slot", b), key = st + tone;
+      if (slot.dataset.k !== key) {
+        const first = slot.dataset.k === undefined;
+        slot.dataset.k = key; slot.innerHTML = pill(st, tone);
+        if (!first) slot.firstChild.classList.add("swap");
+      }
+    });
   }
 
   function summary() {
@@ -80,7 +87,7 @@
 
   function timeline() {
     const items = [["Form submitted · Course enquiry form", "Today", ""]];
-    if (S.logged) items.unshift([`${TYPES[S.typeI]} logged · ${OUTCOMES[S.outcome]}`, "Just now", "is-new"]);
+    if (S.logged) items.unshift([`${TYPES[S.typeI]} logged · ${OUTCOMES[S.outcome]}${S.note ? " · " + S.note : ""}`, "Just now", "is-new"]);
     if (S.done) items.unshift([`Follow-up · ${ACTIONS[S.actionI]} · ${DATES[S.date].replace("Tomorrow · ", "")}, ${S.time}`, "Scheduled", "is-new"]);
     return `<ul class="tl">${items.map((i) => `<li class="${i[2]}"><span>${esc(i[0])}</span><em>${i[1]}</em></li>`).join("")}</ul>`;
   }
@@ -90,6 +97,7 @@
       const l = LEADS[S.lead];
       return `<div class="done">
         <span class="done__ico">${UI.icon.check}</span>
+        <span class="done__tag">Workflow completed</span>
         <h3 class="pane__title" tabindex="-1">Follow-up scheduled</h3>
         <p class="done__line"><b>${ACTIONS[S.actionI]}</b> with ${l.name} · ${esc(DATES[S.date].replace("Tomorrow · ", "Tomorrow, "))} at ${S.time}</p>
         ${timeline()}
@@ -105,7 +113,9 @@
       return `${summary()}
         <h3 class="pane__title" tabindex="-1">Log an interaction</h3>
         <fieldset class="fld"><legend>Type</legend>${radios("type", TYPES, S.typeI)}</fieldset>
-        <fieldset class="fld"><legend>Outcome</legend>${radios("outcome", OUTCOMES, S.outcome === null ? -1 : S.outcome)}</fieldset>`;
+        <fieldset class="fld"><legend>Outcome</legend>${radios("outcome", OUTCOMES, S.outcome === null ? -1 : S.outcome)}</fieldset>
+        <p class="ok${S.logged ? " is-on" : ""}" id="ok" role="status">${UI.icon.check}<span>Interaction recorded</span></p>
+        <div class="fld"><label class="fld__l" for="note">Note <span>(optional)</span></label><input id="note" class="txt" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Asked for the course brochure" value="${esc(S.note)}"></div>`;
     }
     return `${summary()}
       <h3 class="pane__title" tabindex="-1">Schedule follow-up</h3>
@@ -117,7 +127,7 @@
   function foot() {
     const b = $("#btns");
     if (S.done) {
-      b.innerHTML = `<button type="button" class="btn btn--line btn--sm" id="replay">Replay</button>
+      b.innerHTML = `<button type="button" class="btn btn--line btn--sm" id="replay">Start over</button>
         <a class="btn btn--primary btn--sm" data-crm href="${(window.ROOMAN_CONFIG || {}).CRM_URL || "#"}" target="_blank" rel="noopener">Open CRM${UI.icon.arrow}<span class="sr-only"> (opens in a new tab)</span></a>`;
       return;
     }
@@ -155,11 +165,28 @@
     S.step = n; draw(true);
   }
 
+  function pickLead(id, animate) {
+    if (S.lead !== id) { S.logged = false; S.outcome = null; S.typeI = 0; S.actionI = 0; S.date = 0; S.time = TIMES[0]; S.note = ""; const l = T.lead; T = {}; T.lead = l; }
+    S.lead = id; draw(!!animate);
+  }
+  function advance() {
+    if (S.step === 1) go(2);
+    else if (S.step === 2) { S.logged = true; UI.say("Interaction logged"); go(3); }
+    else { S.done = true; draw(true); UI.say("Follow-up scheduled"); }
+  }
+  function setField(name, v) {
+    if (name === "type") S.typeI = v;
+    if (name === "outcome") S.outcome = v;
+    if (name === "action") S.actionI = v;
+    if (name === "date") S.date = v;
+    if (name === "time") S.time = TIMES[v];
+    ready();
+  }
+
   mount.addEventListener("click", (e) => {
     const lead = e.target.closest(".lead");
     if (lead && !lead.disabled) {
-      if (S.lead !== +lead.dataset.id) { S.logged = false; S.outcome = null; S.typeI = 0; S.actionI = 0; S.date = 0; S.time = TIMES[0]; }
-      S.lead = +lead.dataset.id; draw(false);
+      T.lead = true; pickLead(+lead.dataset.id);
       UI.$(`.lead[data-id="${S.lead}"]`, mount).focus({ preventScroll: true });
       UI.say(LEADS[S.lead].name + " selected");
       return;
@@ -167,30 +194,123 @@
     const st = e.target.closest("#stepper button");
     if (st && !st.disabled) { go(+st.dataset.i); focusTitle(); return; }
     if (e.target.closest("#back")) { go(Math.max(1, S.step - 1)); focusTitle(); return; }
-    if (e.target.closest("#replay")) { S = fresh(); draw(true); UI.$(".lead", mount).focus({ preventScroll: true }); return; }
-    if (e.target.closest("#go")) {
-      if (S.step === 1) { go(2); focusTitle(); }
-      else if (S.step === 2) { S.logged = true; UI.say("Interaction logged"); go(3); focusTitle(); }
-      else { S.done = true; draw(true); UI.say("Follow-up scheduled"); focusTitle(); }
-    }
+    if (e.target.closest("#replay")) { S = fresh(); T = {}; draw(true); UI.$(".lead", mount).focus({ preventScroll: true }); return; }
+    if (e.target.closest("#go")) { advance(); focusTitle(); }
   });
   mount.addEventListener("change", (e) => {
     const r = e.target; if (r.type !== "radio") return;
-    const v = +r.value;
-    if (r.name === "type") S.typeI = v;
-    if (r.name === "outcome") S.outcome = v;
-    if (r.name === "action") S.actionI = v;
-    if (r.name === "date") S.date = v;
-    if (r.name === "time") S.time = TIMES[v];
-    ready();
+    T[r.name] = true; setField(r.name, +r.value);
   });
+  mount.addEventListener("input", (e) => { if (e.target.id === "note") { S.note = e.target.value; T.note = true; } });
+
+  /* ---------- automatic demonstration ----------
+     The page itself drives the demo: the script only changes the sample state and the view reacts,
+     the way a live CRM would. No cursor, no simulated clicks. One run token guards every wait, so a
+     cancelled run can never act again and two runs can never overlap; only one idle timer exists. */
+  const CANCEL = {};
+  // Every automatic run picks its own random options (never the same combination twice in a row).
+  const NOTES = [
+    ["Asked for the course brochure", "Keen to start next month", "Wants fee details"],
+    ["Asked us to follow up after 4 PM", "Busy this week, try Monday", "Wants to discuss with family"],
+    ["Line was busy, try again", "Went to voicemail", "No reply on the first attempt"]
+  ];
+  const rnd = (n) => Math.floor(Math.random() * n);
+  let last = "", sc = null;
+  function roll() {
+    let x, key;
+    do {
+      const outcome = rnd(3);
+      x = { lead: rnd(3), type: rnd(3), outcome, note: NOTES[outcome][rnd(3)], action: rnd(3), date: rnd(3), time: rnd(3) };
+      key = [x.lead, x.type, x.outcome, x.action, x.date, x.time].join();
+    } while (key === last);
+    last = key; return x;
+  }
+  let runId = 0, running = false, idle = 0, interacted = false, inView = false, announced = false;
+  const wait = (ms, tok) => new Promise((res, rej) => setTimeout(() => (tok === runId ? res() : rej(CANCEL)), ms));
+
+  function setRunning(on) {
+    running = on;
+    demo.classList.toggle("is-auto", on);
+    $("#pane").setAttribute("aria-live", on ? "off" : "polite");
+  }
+  function stop(byUser) {
+    runId++; clearTimeout(idle); idle = 0;
+    if (byUser) interacted = true;
+    if (running) setRunning(false);
+  }
+  const eligible = () => !interacted && !running && inView && !document.hidden && !UI.reduced() && !demo.contains(document.activeElement);
+  function arm() {
+    clearTimeout(idle); idle = 0;
+    if (eligible()) idle = setTimeout(() => { idle = 0; if (eligible()) start(); }, 5000);
+  }
+
+  function setChip(name, i) {
+    const inp = UI.$(`input[name="${name}"][value="${i}"]`, mount);
+    if (inp) { inp.checked = true; setField(name, i); }
+  }
+  function fillNote(text) {
+    const f = $("#note"); if (!f) return;
+    S.note = text; f.value = text; f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
+  }
+
+  async function script(tok) {
+    const w = (ms) => wait(ms, tok);
+    if (!sc) sc = roll();
+    if (!S.done && S.step === 1) {
+      await w(900);
+      if (S.lead === null) { pickLead(sc.lead, true); await w(2800); } else await w(1400);
+      advance(); await w(1600);
+    }
+    if (!S.done && S.step === 2) {
+      if (!T.type) { setChip("type", sc.type); await w(900); }
+      if (!T.outcome && S.outcome === null) { setChip("outcome", sc.outcome); await w(900); }
+      if (!T.note && !S.note) { fillNote(sc.note); await w(1000); }
+      S.logged = true; leadsList(); const ok = $("#ok"); if (ok) ok.classList.add("is-on");
+      await w(1900);
+      advance(); await w(1600);
+    }
+    if (!S.done && S.step === 3) {
+      if (!T.action) { setChip("action", sc.action); await w(900); }
+      if (!T.date) { setChip("date", sc.date); await w(900); }
+      if (!T.time) { setChip("time", sc.time); await w(900); }
+      await w(500);
+      advance();
+      if (!announced) { announced = true; UI.say("Workflow completed"); }
+    }
+  }
+
+  /* Loop: show the finished state, reset the sample data, pause, run again. */
+  async function start() {
+    stop(false);
+    if (S.done) { S = fresh(); T = {}; sc = null; draw(true); }
+    const tok = ++runId;
+    setRunning(true);
+    try {
+      for (;;) {
+        await script(tok);
+        await wait(7000, tok);
+        S = fresh(); T = {}; sc = null; draw(true);
+        await wait(3000, tok);
+      }
+    } catch (err) { if (err !== CANCEL) throw err; }
+  }
+
+  const onUser = () => { if (running || idle || !interacted) stop(true); };
+  ["pointerdown", "touchstart", "keydown"].forEach((ev) => demo.addEventListener(ev, onUser, true));
+
+  new IntersectionObserver((en) => {
+    inView = en[0].isIntersecting;
+    if (inView) arm(); else { clearTimeout(idle); idle = 0; if (running) stop(false); }
+  }, { threshold: 0.4 }).observe(demo);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearTimeout(idle); idle = 0; if (running) stop(false); } else arm(); });
 
   UI.motionNote(demo);
   draw(false);
 
   /* "Explore Workflow": scroll to the demo and focus its first lead. */
-  window.focusDemo = function () {
+  window.focusDemo = function (keyboard) {
     mount.scrollIntoView({ block: "start" });
+    if (!keyboard) return;           // pointer users get the automatic demo after 5 s
     const l = UI.$(".lead:not([disabled])", mount); if (l) l.focus({ preventScroll: true });
   };
 })();
